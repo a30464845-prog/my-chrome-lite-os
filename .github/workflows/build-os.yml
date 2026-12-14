@@ -26,7 +26,7 @@ jobs:
 
       - name: Configure Live-Build
         run: |
-          MIRROR_MAIN=$(printf "http://%s.%s/%s/" "deb" "debian.org" "debian")
+          MIRROR_MAIN=$(printf "http://%s.%s/%s" "deb" "debian.org" "debian")
           mkdir -p build
           cd build
           lb config \
@@ -36,11 +36,13 @@ jobs:
             --binary-images iso-hybrid \
             --archive-areas "main contrib non-free non-free-firmware" \
             --keyring-packages debian-archive-keyring \
+            --linux-packages "linux-image" \
             --mirror-bootstrap "$MIRROR_MAIN" \
             --mirror-chroot "$MIRROR_MAIN" \
             --mirror-binary "$MIRROR_MAIN" \
             --security false \
             --debian-installer false
+
 
       - name: Copy Config Files and Build ISO
         run: |
