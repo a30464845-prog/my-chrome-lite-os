@@ -49,9 +49,11 @@ jobs:
           mkdir -p build/config/hooks/live
           mkdir -p build/config/package-lists
           if [ -d "config" ]; then cp -r config/* build/config/; fi
+          sed -i '/waydroid/d; /python3-gbinder/d' build/config/package-lists/*.list.chroot || true
           chmod +x build/config/hooks/live/*.hook.chroot || true
           cd build
           sudo lb build
+
 
       - name: Upload ISO Artifact
         uses: actions/upload-artifact@v4
