@@ -43,6 +43,7 @@ jobs:
       - name: Copy Config Files and Build ISO
         run: |
           mkdir -p build/config/hooks/live
+          mkdir -p build/config/package-lists
           if [ -d "config" ]; then cp -r config/* build/config/; fi
           chmod +x build/config/hooks/live/*.hook.chroot || true
           cd build
