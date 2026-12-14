@@ -1,38 +1,55 @@
-name: Build My Chrome-Like OS
+name: Build Debian Waydroid ISO
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
-  build:
+  build-iso:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout Repo
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install Live-Build Tools
+      - name: Free Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get clean
+
+      - name: Install Live-Build and Keyrings
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap
+          sudo apt-get install -y live-build debootstrap debian-archive-keyring curl
 
-      - name: Configure Debian Bookworm (64-bit Legacy BIOS)
+      - name: Configure Live-Build
         run: |
-          mkdir build && cd build
+          mkdir -p build
+          cd build
           lb config \
             --distribution bookworm \
-            --architecture amd64 \
+            --architectures amd64 \
             --binary-images iso-hybrid \
-            --bootloader syslinux \
-            --debian-installer live
-          cp -r ../config/* config/
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --mirror-bootstrap "http://debian.org" \
+            --mirror-chroot "http://debian.org" \
+            --mirror-chroot-security "http://debian.org" \
+            --mirror-binary "http://debian.org" \
+            --mirror-binary-security "http://debian.org" \
+            --debian-installer false
 
-      - name: Build ISO Image
+      - name: Copy Config Files and Build ISO
         run: |
+          mkdir -p build/config/hooks/live
+          if [ -d "config" ]; then cp -r config/* build/config/; fi
+          chmod +x build/config/hooks/live/*.hook.chroot || true
           cd build
           sudo lb build
 
-      - name: Upload Custom OS ISO
+      - name: Upload ISO Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MyChromeLiteOS-amd64
+          name: Debian-Waydroid-ISO
           path: build/*.iso
