@@ -1,0 +1,12 @@
+xorg
+xfce4
+xfce4-terminal
+plank
+lightdm
+network-manager-gnome
+curl
+ca-certificates
+waydroid
+weston
+syslinux
+isolinux
