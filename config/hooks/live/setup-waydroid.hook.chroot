@@ -2,7 +2,7 @@
 set -e
 
 apt-get update
-apt-get install -y curl ca-certificates lxc python3-gbinder wayland-protocols weston
+apt-get install -y curl ca-certificates lxc wayland-protocols weston gnupg lsb-release
 
 WAYDROID_REPO=$(printf "https://%s.%s" "repo" "waydro.id")
 curl -s "$WAYDROID_REPO" | bash
