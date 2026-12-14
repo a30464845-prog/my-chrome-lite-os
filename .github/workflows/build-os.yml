@@ -19,12 +19,13 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
           sudo apt-get clean
 
-      - name: Install Live-Build and Keyrings
+      - name: Install Official Debian Live-Build
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap debian-archive-keyring curl
-          sudo sed -i 's/wget .*Contents-.*//g' /usr/lib/live/build/chroot_linux-image
-
+          sudo apt-get install -y debootstrap debian-archive-keyring curl squashfs-tools xorriso isolinux syslinux-common
+          MIRROR_MAIN=$(printf "http://%s.%s/%s" "deb" "debian.org" "debian")
+          curl -sL "$MIRROR_MAIN/pool/main/l/live-build/live-build_20230502_all.deb" -o live-build.deb
+          sudo dpkg -i live-build.deb
 
       - name: Configure Live-Build
         run: |
@@ -37,14 +38,11 @@ jobs:
             --architectures amd64 \
             --binary-images iso-hybrid \
             --archive-areas "main contrib non-free non-free-firmware" \
-            --keyring-packages debian-archive-keyring \
-            --linux-packages "linux-image" \
             --mirror-bootstrap "$MIRROR_MAIN" \
             --mirror-chroot "$MIRROR_MAIN" \
             --mirror-binary "$MIRROR_MAIN" \
             --security false \
             --debian-installer false
-
 
       - name: Copy Config Files and Build ISO
         run: |
