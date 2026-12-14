@@ -1,0 +1,30 @@
+#!/bin/bash
+set -e
+
+echo "=== Waydroid Installation Shuru Ho Rahi Hai ==="
+
+# Zaroori packages install karein
+apt-get update
+apt-get install -y curl ca-certificates lxc python3-gbinder wayland-protocols weston
+
+# Waydroid ka official repository add karein
+curl -s https://waydro.id | bash
+
+# Waydroid install karein
+apt-get update
+apt-get install -y waydroid
+
+# Waydroid container service ko boot par enable karein
+systemctl enable waydroid-container.service
+
+# Kernel modules (binder & ashmem) boot par load karne ke liye set karein
+cat << 'EOF' > /etc/modules-load.d/waydroid.conf
+binder_linux
+ashmem_linux
+EOF
+
+# Cleanup taake ISO ka size kam rahe
+apt-get clean
+rm -rf /var/lib/apt/lists/*
+
+echo "=== Waydroid Setup Mukammal Ho Gaya ==="
