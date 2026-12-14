@@ -40,7 +40,6 @@ jobs:
             --mirror-chroot "$MIRROR_MAIN" \
             --mirror-binary "$MIRROR_MAIN" \
             --security false \
-            --updates false \
             --debian-installer false
 
       - name: Copy Config Files and Build ISO
