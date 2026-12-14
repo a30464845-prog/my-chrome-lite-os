@@ -17,6 +17,5 @@ sudo
 nano
 ca-certificates
 lxc
-python3-gbinder
 gnupg
 lsb-release
