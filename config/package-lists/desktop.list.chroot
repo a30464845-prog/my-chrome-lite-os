@@ -1,19 +1,12 @@
-# Lightweight Desktop Environment (LXQt)
 lxqt-core
 sddm
 xorg
-
-# Wayland aur Weston (Waydroid chalane ke liye zaroori)
 weston
 xwayland
 wayland-protocols
-
-# Audio, Network aur Wi-Fi Management
 network-manager-gnome
 pulseaudio
 pavucontrol
-
-# Zaroori System Utilities aur Browser
 firefox-esr
 pcmanfm-qt
 qterminal
@@ -22,3 +15,8 @@ curl
 wget
 sudo
 nano
+ca-certificates
+lxc
+python3-gbinder
+gnupg
+lsb-release
